@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    
+    --background: 222 84% 4.9%; 
+    --foreground: 210 40% 98%; 
+
+    
+    --card: 220 84% 6%; 
+    --card-foreground: 210 40% 98%;
+    --card-glow: 220 84% 8%; 
+
+    --popover: 220 84% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    
+    --primary: 258 90% 66%; 
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 258 90% 76%; 
+
+    --secondary: 171 70% 41%; 
+    --secondary-foreground: 210 40% 98%;
+    --secondary-glow: 171 70% 51%;
+
+    --accent: 48 96% 53%; 
+    --accent-foreground: 222 84% 4.9%;
+    --accent-glow: 48 96% 63%;
+
+    
+    --muted: 215 16.3% 25%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 16.3% 15%;
+    --input: 215 16.3% 15%;
+    --ring: 258 90% 66%;
+
+    
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-crypto: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(220 84% 8%));
+
+    
+    --shadow-crypto: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    --shadow-accent-glow: 0 0 40px hsl(var(--accent) / 0.3);
+    --shadow-card: 0 8px 32px hsl(220 84% 2% / 0.5);
+
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+  
+  @apply bg-background text-foreground font-sans;
+    overflow-x: hidden;
+  }
+  html { overflow-x: hidden; }
+  html { scroll-behavior: smooth; }
+  html { scrollbar-width: thin; scrollbar-color: hsl(var(--primary) / 0.4) transparent; }
+  body { scrollbar-gutter: stable both-edges; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.35); border-radius: 999px; }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.85), hsl(var(--secondary) / 0.85));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  }
+}
+
+
+@layer components {
+  .crypto-card {
+    @apply bg-card/50 backdrop-blur-sm border border-border/30 rounded-lg p-6 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .crypto-card:hover {
+    @apply border-primary/50 transform -translate-y-1;
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-crypto {
+    background: var(--gradient-crypto);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--shadow-accent-glow);
+  }
+  
+  .btn-hero {
+    @apply px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .btn-primary {
+    @apply btn-hero gradient-primary text-primary-foreground;
+  }
+  
+  .btn-secondary {
+    @apply btn-hero bg-card/30 border border-secondary text-secondary-foreground hover:bg-secondary/20;
+  }
+  
+  .crypto-float {
+    animation: cryptoFloat 6s ease-in-out infinite;
+  }
+  
+  .crypto-glow {
+    animation: cryptoGlow 3s ease-in-out infinite alternate;
+  }
+  
+  .parallax-element {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease-out;
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .parallax-slow {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  
+  .concept-line {
+    stroke-dasharray: 4 6;
+    animation: conceptDraw 3s ease forwards;
+  }
+  .concept-line.delay-1 { animation-delay: .3s; }
+  .concept-line.delay-2 { animation-delay: .6s; }
+  .concept-line.delay-3 { animation-delay: .9s; }
+
+  
+  .anim-bar { transition: width .6s cubic-bezier(.4,0,.2,1); }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-crypto {
+    background: var(--gradient-crypto);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes cryptoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(5deg); }
+  50% { transform: translateY(-20px) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+@keyframes cryptoGlow {
+  0% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+  100% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6); }
+}
+
+@keyframes conceptDraw {
+  0% { stroke-dashoffset: 120; opacity:.3; }
+  50% { opacity:.9; }
+  100% { stroke-dashoffset: 0; opacity:1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

@@ -1,0 +1,4 @@
+/api/assets /.netlify/functions/assets 200
+/api/recently-added /.netlify/functions/recently-added 200
+/api/binance/ticker /.netlify/functions/binance-ticker 200
+/* /index.html 200

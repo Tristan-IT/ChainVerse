@@ -1,0 +1,184 @@
+[build]
+  
+  command = "npm run build"
+  publish = "dist"
+  
+  functions = "netlify/functions"
+
+[functions]
+  # Use esbuild so Netlify Functions can run TypeScript cleanly
+  node_bundler = "esbuild"
+  # Let esbuild bundle ESM-only modules like mongodb so output stays CommonJS-compatible
+  external_node_modules = ["bcryptjs", "node-fetch"]
+  included_files = ["cadence/**/*"]
+
+[dev]
+  
+  command = "npm run dev"
+  port = 8888
+  targetPort = 8080
+  
+
+
+[[redirects]]
+  from = "/api/assets"
+  to = "/.netlify/functions/assets"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/recently-added"
+  to = "/.netlify/functions/recently-added"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/binance/ticker"
+  to = "/.netlify/functions/binance-ticker"
+  status = 200
+  force = true
+
+## Dev-only bypass for Vite internal endpoints when running `netlify dev`.
+## Safe in production because these paths won't be requested after build.
+[[redirects]]
+  from = "/@vite/*"
+  to = "http://localhost:8080/@vite/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/@react-refresh"
+  to = "http://localhost:8080/@react-refresh"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/src/*"
+  to = "http://localhost:8080/src/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/node_modules/*"
+  to = "http://localhost:8080/node_modules/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/@id/*"
+  to = "http://localhost:8080/@id/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/@fs/*"
+  to = "http://localhost:8080/@fs/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/news-db"
+  to = "/.netlify/functions/news-db"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/me"
+  to = "/.netlify/functions/me"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/profile"
+  to = "/.netlify/functions/profile"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/flow-actions"
+  to = "/.netlify/functions/flow-actions"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/flow-badges"
+  to = "/.netlify/functions/flow-badges"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/trading-kyc"
+  to = "/.netlify/functions/trading-kyc"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/analytics-dashboard"
+  to = "/.netlify/functions/analytics-dashboard"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/analytics-history"
+  to = "/.netlify/functions/analytics-history"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/simulator"
+  to = "/.netlify/functions/simulator"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/auth/register"
+  to = "/.netlify/functions/auth-register"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/auth/login"
+  to = "/.netlify/functions/auth-login"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/auth/logout"
+  to = "/.netlify/functions/auth-logout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/oauth/google/*"
+  to = "/.netlify/functions/oauth-google/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/oauth/github/*"
+  to = "/.netlify/functions/oauth-github/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/auth/status"
+  to = "/.netlify/functions/auth-status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[scheduled]]
+  cron = "*/10 * * * *"
+  function = "flow-actions-processor"
+
+[[scheduled]]
+  cron = "*/15 * * * *"
+  function = "flow-actions-scheduler"
+
+[[scheduled]]
+  cron = "0 3 * * *"
+  function = "analytics-dashboard"
